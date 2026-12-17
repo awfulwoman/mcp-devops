@@ -55,7 +55,7 @@ All config via environment variables (or `.env` file):
 | `MCP_DEVOPS_SERVER__PORT` | HTTP server port (default 4200). |
 | `MCP_DEVOPS_SERVER__AUTH_TOKENS` | Comma-separated bearer tokens required on `/mcp`. Each entry is `label:secret` (label names the caller in the usage log); a bare `secret` gets an auto label. Unset = auth disabled (startup warning). |
 | `MCP_DEVOPS_USAGE_LOG__ENABLED` | Log one JSON line per `/mcp` request (default `true`). |
-| `MCP_DEVOPS_USAGE_LOG__PATH` | Also append pure JSONL to this rotating file (default `/var/log/mcp-devops/usage.jsonl`). |
+| `MCP_DEVOPS_USAGE_LOG__PATH` | Also append pure JSONL to this rotating file (default empty: stdout-only, like gateway; the deployment sets it to `/var/log/mcp-devops/usage.jsonl`). |
 | `MCP_DEVOPS_USAGE_LOG__MAX_BYTES` / `__BACKUPS` | Rotation size and kept-file count (defaults 10 MiB, 5). |
 
 ## Auth model

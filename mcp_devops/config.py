@@ -42,9 +42,12 @@ class ServerConfig(BaseModel):
 
 class UsageLogConfig(BaseModel):
     """Per-request `/mcp` usage logging. Always writes to stdout (lines prefixed
-    `usage `); also appends pure JSONL to `path` when set, rotating it."""
+    `usage `); also appends pure JSONL to `path` when set, rotating it. The
+    deployment sets the path in the container env; locally, unset means
+    stdout-only (gateway's own default, and it keeps a bare local run from
+    trying to write /var/log)."""
     enabled: bool = True
-    path: str = "/var/log/mcp-devops/usage.jsonl"
+    path: str = ""
     max_bytes: int = 10_485_760
     backups: int = 5
 
