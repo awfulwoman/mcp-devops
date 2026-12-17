@@ -3,7 +3,7 @@ name = "mcp-devops"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "mcp[cli]>=1.0",
+    "mcp[cli]>=1.0,<2",
     "pydantic-settings>=2.0",
     "pyyaml>=6.0",
     "httpx>=0.25",
