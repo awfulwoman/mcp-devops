@@ -11,7 +11,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp_devops import auth
 from mcp_devops.config import Config
 from mcp_devops.http_auth import BearerAuthMiddleware
-from mcp_devops.tools import issues, repos, semaphore
+from mcp_devops.tools import issues, repos
 from mcp_devops.usage import UsageLogMiddleware
 
 logger = logging.getLogger("mcp-devops")
@@ -97,9 +97,6 @@ async def _run_http(mcp: FastMCP, config: Config) -> None:
 
 def create_server(config: Config) -> FastMCP:
     mcp = FastMCP("mcp-devops", host=config.server.host, port=config.server.port, stateless_http=True, json_response=True)
-
-    semaphore.init(config.semaphore)
-    semaphore.register(mcp)
 
     repos.init(config.github)
     repos.register(mcp)
