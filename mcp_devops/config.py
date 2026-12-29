@@ -15,19 +15,6 @@ class GitHubConfig(BaseModel):
     token: str = ""
 
 
-class SemaphoreConfig(BaseModel):
-    """Ansible Semaphore UI on camina — inspect projects, task templates
-    (the "workflows"), task runs (the "pipelines"/"jobs") and their logs.
-    Read-only on purpose: starting a run is playrunner's job (REST, by
-    playbook path), so there is one privileged action path and it is
-    validated at submit. `token` is a Semaphore API token
-    (Bearer), minted under Admin → API Tokens in the Semaphore UI; the admin
-    *password* and the `fleet_key` access key the infra role stores are not
-    interchangeable with it."""
-    base_url: str = ""
-    token: str = ""
-
-
 class ServerConfig(BaseModel):
     host: str = "127.0.0.1"
     port: int = 4200
@@ -60,7 +47,6 @@ class Config(BaseSettings):
         env_file_encoding="utf-8",
     )
 
-    semaphore: SemaphoreConfig = SemaphoreConfig()
     github: GitHubConfig = GitHubConfig()
     server: ServerConfig = ServerConfig()
     usage_log: UsageLogConfig = UsageLogConfig()

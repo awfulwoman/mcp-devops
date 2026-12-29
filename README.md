@@ -1,21 +1,16 @@
 # mcp-devops
 
-Standalone MCP server with the read-only dev-ops surface that split out of [Gateway](https://github.com/awfulwoman/gateway) (see the split spec, [meta#72](https://github.com/awfulwoman/meta/issues/72)): inspection of Ansible Semaphore, an overview of the GitHub repositories, and the issues in GitHub `awfulwoman/meta`. 17 tools, served as a stateless streamable-HTTP MCP at `/mcp`, gated by per-caller bearer tokens.
+Standalone MCP server with the read-only dev-ops surface that split out of [Gateway](https://github.com/awfulwoman/gateway) (see the split spec, [meta#72](https://github.com/awfulwoman/meta/issues/72)): an overview of the GitHub repositories, and the issues in GitHub `awfulwoman/meta`. 10 tools, served as a stateless streamable-HTTP MCP at `/mcp`, gated by per-caller bearer tokens.
 
-## Tools (17 total)
+## Tools (10 total)
 
 | Group | Tools |
 |---|---|
-| **Semaphore** (Ansible Semaphore UI, read-only) | `projects_list`, `projects_search`, `workflows_search`, `pipelines_list`, `pipeline_jobs`, `jobs_describe`, `jobs_logs` |
 | **Repos** (GitHub, read-only) | `list_repos`, `get_repo_overview` |
 | **Issues** (GitHub `awfulwoman/meta`) | `list_issues`, `get_issue`, `create_issue`, `update_issue`, `delete_issue`, `add_issue_comment`, `add_checklist_item`, `toggle_checklist_item` |
 
-The Semaphore tools are read-only on purpose. A Semaphore task takes a template id
-plus arbitrary arguments, which is a privileged capability; here that surface simply
-does not exist. Starting or stopping an Ansible run is **playrunner's** job (REST,
-addressed by playbook path in reviewed main, with submit-time validation and per-caller
-tokens) — it must not move back into this server. The tools show the nightly runs,
-their history and their logs.
+Starting, stopping and reading Ansible runs is **playrunner's** job. It must not
+move into this server.
 
 ## Running
 
@@ -47,8 +42,6 @@ All config via environment variables (or `.env` file):
 
 | Variable | Description |
 |---|---|
-| `MCP_DEVOPS_SEMAPHORE__BASE_URL` | Ansible Semaphore UI URL, for the read-only Semaphore tools (projects, templates, history, logs). |
-| `MCP_DEVOPS_SEMAPHORE__TOKEN` | Semaphore API token (Bearer), minted under Admin → API Tokens in the Semaphore UI — not the admin password. |
 | `MCP_DEVOPS_GITHUB__REPO` | Repo holding issues (default `awfulwoman/meta`), reached via the GitHub REST API. |
 | `MCP_DEVOPS_GITHUB__TOKEN` | GitHub PAT with issues read/write on that repo. Also backs the two Repos tools. |
 | `MCP_DEVOPS_SERVER__HOST` | HTTP server bind address (default 127.0.0.1). |
@@ -69,7 +62,7 @@ audit trails name the caller.
 ```json
 {"ts":"2026-12-17T19:00:00.000000Z","caller":"hermes","ip":"172.17.0.1",
  "ua":"mcp/1.0","status":200,"duration_ms":7.1,
- "method":"tools/call","tool":"jobs_logs","args":{"project_id":1,"job_id":101},"rpc_id":3}
+ "method":"tools/call","tool":"get_issue","args":{"issue_id":101},"rpc_id":3}
 ```
 
 `caller` is the label of the matched `MCP_DEVOPS_SERVER__AUTH_TOKENS` entry, or
